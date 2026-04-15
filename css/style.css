@@ -1,0 +1,194 @@
+/* --------------------------------------------------
+   Info box used for hover information and legends
+-------------------------------------------------- */
+.info {
+    padding: 6px 8px; /* Inner spacing around the content */
+    font: 14px/16px Arial, Helvetica, sans-serif; /* Font size and line height */
+    background: white; /* Fallback background color */
+    background: rgba(255,255,255,0.8); /* Semi-transparent background (RGBA) */
+    box-shadow: 0 0 15px rgba(0,0,0,0.2); /* Soft shadow for floating effect */
+    border-radius: 5px; /* Rounded corners */
+}
+
+/* Headings inside info boxes and pie chart legend */
+.info h4,
+.pie-legend-img h4 {
+    margin: 0 0 5px; /* Space below heading */
+    color: #777; /* Subtle grey color */
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 16px;
+}
+
+.pie-legend-img {
+  text-align: center;
+}
+
+
+
+/* --------------------------------------------------
+   Legend container (color scale for degradation)
+-------------------------------------------------- */
+.legend {
+    line-height: 18px; /* Align text vertically with color boxes */
+    color: #555; /* Text color */
+    display: flex; /* Use flexbox for alignment */
+    justify-content: flex-end; /* Push content to the right */
+    align-items: center; /* Vertically center text and boxes */
+}
+
+/* Color boxes inside the legend */
+.legend i {
+    width: 18px; /* Width of the color square */
+    height: 18px; /* Height of the color square */
+    margin-left: 8px; /* Space between text and color box */
+    opacity: 0.7; /* Slight transparency */
+    flex-shrink: 0; /* Prevent shrinking in flex layout */
+}
+
+/* --------------------------------------------------
+   Bookmark buttons (country shortcuts)
+-------------------------------------------------- */
+.bookmark button {
+  width: 100px; /* Fixed button width */
+  margin: 2px; /* Space between buttons */
+  padding: 4px; /* Inner spacing */
+  background: white; /* Button background */
+  border: 1px solid #999; /* Light border */
+  border-radius: 4px; /* Rounded corners */
+  cursor: pointer; /* Hand cursor on hover */
+  font: 14px/16px Arial, Helvetica, sans-serif; /* Button font */
+}
+
+/* Hover effect for bookmark buttons */
+.bookmark button:hover {
+  background: #ccc6c6; /* Slightly darker background */
+}
+
+/* --------------------------------------------------
+   Modal overlay (dark background)
+-------------------------------------------------- */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Fixed to viewport */
+  z-index: 1000; /* On top of map and controls */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto; /* Allow scrolling if content is large */
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent dark overlay */
+}
+
+/* Modal content box */
+.modal-content {
+  background-color: #fff; /* White background */
+  margin: 15% auto; /* Center vertically and horizontally */
+  padding: 20px; /* Inner spacing */
+  border-radius: 8px; /* Rounded corners */
+  width: 80%; /* Responsive width */
+  max-width: 500px; /* Max width for readability */
+  text-align: center; /* Center text */
+  font: 14px/16px Arial, Helvetica, sans-serif;
+  box-shadow: 0 5px 15px rgba(196, 93, 93, 0.3); /* Soft shadow */
+}
+
+/* Close (×) button in modal */
+.close {
+  color: #aaa; /* Light grey */
+  float: right; /* Align to top right */
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Hover effect for close button */
+.close:hover {
+  color: #000; /* Darker on hover */
+}
+
+/* --------------------------------------------------
+   Info buttons (ℹ️) in legends and headers
+-------------------------------------------------- */
+
+
+
+.info-btn {
+  border: none;
+  background: #ccc;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.info-btn:hover {
+  background: #5b809a;
+  color: white;
+}
+
+/* --------------------------------------------------
+   Global page layout
+-------------------------------------------------- */
+html, body {
+  height: 100%; /* Full viewport height */
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Disable page scrolling */
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fff; /* White background */
+}
+
+/* --------------------------------------------------
+   Page header above the map
+-------------------------------------------------- */
+#site-header {
+  text-align: center; /* Center title and subtitle */
+  background-color: #f8f9fa; /* Light grey background */
+  padding: 20px 10px px 10px; /* Top padding larger for spacing */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Subtle shadow */
+  border-bottom: 1px solid #ddd; /* Separator line */
+}
+
+/* Main title */
+#site-header h1 {
+  margin: 0;
+  font-size: 2em;
+  font-weight: bold;
+  color: #2c3e50;
+  line-height: 1.5; /* Compact line spacing */
+  overflow: visible;
+}
+
+/* Subtitle text */
+#site-header .subtitle {
+  margin: 2px 0 0; /* Minimal spacing below title */
+  font-size: 1em;
+  color: #555;
+  font-style: italic;
+}
+
+/* --------------------------------------------------
+   Map container
+-------------------------------------------------- */
+#map {
+  height: calc(100vh - 80px); /* Full height minus header */
+  width: 100%; /* Full width */
+}
+
+
+/* --------------------------------------------------
+   WebGazer
+-------------------------------------------------- */
+
+#webgazerVideoContainer {
+  position: fixed !important;
+  top: 10px !important;
+  left: 10px !important;
+  width: 200px !important;
+  height: 150px !important;
+  z-index: 9999 !important;
+  border: 2px solid rgb(0, 0, 0);
+}
