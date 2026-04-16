@@ -12,12 +12,21 @@
 
     <!-- Leaflet core CSS -->
     <link rel="stylesheet" href="css/leaflet.css">
+
+
+    <!-- for jsPsych  -->
+    <script src="https://unpkg.com/jspsych@8.2.3"></script>
+    <link href="https://unpkg.com/jspsych@8.2.3/css/jspsych.css" rel="stylesheet" type="text/css" />
+    <script src="https://unpkg.com/@jspsych/plugin-html-button-response@2.1.0"></script>
+    <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.1.0"></script>
+
+    <!--webgazer JavaScript file to use gaze-bazed interaction -->
+     <!-- <script src="https://webgazer.cs.brown.edu/webgazer.js"></script> -->
+    
     
   </head>
 
   <body>
-    
-
     <!-- Page header with title and subtitle -->
     <header id="site-header">
       <h1>Mountains in Balance</h1>
@@ -27,10 +36,15 @@
     </header>
 
     <!-- Leaflet map container -->
-    <!-- This div is where the interactive map is rendered -->
-    <div id="map"></div>
+   
+ <!--  map container so that  jsPsych has control over the map -->
+    <div id="map-container" class="hidden">
+     <!-- This div is where the interactive map is rendered -->
+      <div id="map"></div>
 
-    <!-- Information modal (opens when clicking ℹ️ buttons) -->
+    </div>
+
+    <!-- Information modal (opens when clicking the info buttons) -->
     <div id="infoModal" class="modal">
 
       <!-- Modal content box -->
@@ -61,11 +75,7 @@
     <!-- Chart.js library for pie charts in popups -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    
-    <!--webgazer JavaScript file to use gaze-bazed interaction -->
-    <script src="https://webgazer.cs.brown.edu/webgazer.js"></script>
 
-  
     <!-- Main JavaScript file -->
     <!-- Contains map initialization, layers, popups, legends, charts, bookmarks, and modal logic -->
     <script src="js/main.js"></script>

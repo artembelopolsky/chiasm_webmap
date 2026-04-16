@@ -1,4 +1,7 @@
+console.log("MAIN JS LOADED");
 // Initialize map and save initial view
+
+
 var map = L.map('map', {
   zoomControl: false,
   minZoom: 3,
@@ -438,8 +441,122 @@ window.onclick = function(event) {
   if (event.target == modal) {
     modal.style.display = "none";
   }
-}
 
+}
 
 // zoom LAST → forces it to TOP visually----------------------------------------------
 zoom.addTo(map);
+
+
+// ==========================
+// EYE TRACKING + EXPERIMENT
+// ==========================
+
+
+// hide webmap in the beginning before experiment starts
+document.getElementById("map-container").classList.add("hidden");
+
+// // WebGazer starten
+// let gazeData = [];
+
+// webgazer.setGazeListener((data, timestamp) => {
+//   if (data) {
+//     gazeData.push({
+//       x: data.x,
+//       y: data.y,
+//       t: timestamp
+//     });
+//   }
+// }).begin();
+
+//  initiate jsPsych 
+
+const jsPsych = initJsPsych();
+const timeline = [];
+
+// Trials
+const welcome = {
+  type: jsPsychHtmlButtonResponse,
+  stimulus: "<p>Welcome</p>",
+  choices: ["Start"]
+};
+
+timeline.push(welcome);
+
+const instruction_task1 = {
+  type: jsPsychHtmlButtonResponse,
+  stimulus: `<p>Please look at the map</p>
+  <p> You have 30 seconds to explore the topic<p/>`,
+  choices: ["Start"]
+};
+timeline.push(instruction_task1);
+
+
+const map_task1 = {
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: "",
+  choices: [" "],
+  trial_duration: 30000,
+
+  on_start: () => {
+    const container = document.getElementById("map-container");
+    container.classList.remove("hidden");
+
+    setTimeout(() => {
+      if (window.map) {
+        window.map.invalidateSize();
+      }
+    }, 100);
+  },
+
+  on_finish: () => {
+    document.getElementById("map-container").classList.add("hidden");
+  }
+};
+
+timeline.push(map_task1);
+
+
+const instruction_task2 = {
+  type: jsPsychHtmlButtonResponse,
+  stimulus: "<p>Please click the SPACE bar when you find a country that belongs to the class with the highest mountain land degradation</p>",
+  choices: ["Start"]
+};
+timeline.push(instruction_task2);
+
+
+const map_task2 = {
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: "",
+  choices: [" "],
+  //trial_duration: 30000,
+
+  on_start: () => {
+    const container = document.getElementById("map-container");
+    container.classList.remove("hidden");
+
+    setTimeout(() => {
+      if (window.map) {
+        window.map.invalidateSize();
+      }
+    }, 100);
+  },
+
+  on_finish: () => {
+    document.getElementById("map-container").classList.add("hidden");
+  }
+};
+
+timeline.push(map_task2);
+
+//Debrief
+const debrief = {
+  type: jsPsychHtmlKeyboardResponse, 
+  stimulus: "Thank you for participating",
+  choices: [" "]
+}
+
+timeline.push(debrief);
+
+// starts experiment 
+jsPsych.run(timeline);

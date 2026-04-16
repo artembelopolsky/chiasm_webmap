@@ -173,22 +173,14 @@ html, body {
 /* --------------------------------------------------
    Map container
 -------------------------------------------------- */
+
+
+#map-container,
 #map {
-  height: calc(100vh - 80px); /* Full height minus header */
-  width: 100%; /* Full width */
+  width: 100%;
+  height: calc(100vh - 80px);
 }
 
-
-/* --------------------------------------------------
-   WebGazer
--------------------------------------------------- */
-
-#webgazerVideoContainer {
-  position: fixed !important;
-  top: 10px !important;
-  left: 10px !important;
-  width: 200px !important;
-  height: 150px !important;
-  z-index: 9999 !important;
-  border: 2px solid rgb(0, 0, 0);
+.hidden {
+  display: none;
 }
