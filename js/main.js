@@ -471,7 +471,25 @@ document.getElementById("map-container").classList.add("hidden");
 
 //  initiate jsPsych 
 
-const jsPsych = initJsPsych();
+const CHIASM_AUTH_TOKEN = "trk_fZdhev5G2i4FzZ0IQobegtOuSFLb9dlgGI8cvRHsAcb";
+const expId = "vmwkul7zr6drecw8m5a39hgv";
+const ppId  = "YOUR_PARTICIPANT_ID";
+
+const chiasmSetup = chiasmJsPsych.createChiasmSetup(
+  expId,
+  ppId,
+  CHIASM_AUTH_TOKEN
+);
+
+
+var jsPsych = initJsPsych({
+  default_iti: 250,
+  on_finish: async function () {
+    await chiasmJsPsych.finalize(jsPsych);
+    jsPsych.data.displayData();
+  }
+});
+ 
 const timeline = [];
 
 // Trials
@@ -492,7 +510,11 @@ const instruction_task1 = {
 timeline.push(instruction_task1);
 
 
-const map_task1 = {
+///
+timeline.push(chiasmSetup);
+
+
+const map_task1= chiasmJsPsych.attachToTrial( {
   type: jsPsychHtmlKeyboardResponse,
   stimulus: "",
   choices: [" "],
@@ -512,7 +534,7 @@ const map_task1 = {
   on_finish: () => {
     document.getElementById("map-container").classList.add("hidden");
   }
-};
+});
 
 timeline.push(map_task1);
 
