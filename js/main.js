@@ -1,7 +1,6 @@
 console.log("MAIN JS LOADED");
 // Initialize map and save initial view
 
-
 var map = L.map('map', {
   zoomControl: false,
   minZoom: 3,
@@ -91,7 +90,6 @@ basemaps["Terrain combo"].addTo(map);
     map.setMaxBounds(bounds.pad(0.2));
     });
 
-   
 
 
 
@@ -286,9 +284,6 @@ var info = L.control();
           : 'Hover over a mountain area');
   };
 
-info.addTo(map);
-
-
 //Legend for degraded mountain land-----------------------------------------------------------------------------
 var legend = L.control({position: 'bottomright'});
 
@@ -327,9 +322,6 @@ legend.onAdd = function (map) {
     return div;
   };
 
-legend.addTo(map);
-
-
 //Legend for MGCI--------------------------------------------------------
 var pieLegendImg = L.control({position: 'bottomright'});
 
@@ -352,10 +344,6 @@ var pieLegendImg = L.control({position: 'bottomright'});
     div.innerHTML += '<img src="data/legend_piechart.png" style="width:200px;">';
     return div;
   };
-
-pieLegendImg.addTo(map);
-
-
 
 // Bookmark zoom + popup interaction ----------------------------------------------------------
 function zoomToCountryWithPopup(name, popupText) {
@@ -422,6 +410,9 @@ function zoomToCountryWithPopup(name, popupText) {
       return div;
   };
 
+info.addTo(map);
+legend.addTo(map);
+pieLegendImg.addTo(map);
 bookmarks.addTo(map);
 
 // Modal window logic for legend info buttons----------------------------------------------
@@ -444,9 +435,8 @@ window.onclick = function(event) {
 
 }
 
-// zoom LAST → forces it to TOP visually----------------------------------------------
+// zoom LAST -> forces it to TOP visually
 zoom.addTo(map);
-
 
 // ==========================
 // EYE TRACKING + EXPERIMENT
@@ -525,8 +515,8 @@ const map_task1= chiasmJsPsych.attachToTrial( {
     container.classList.remove("hidden");
 
     setTimeout(() => {
-      if (window.map) {
-        window.map.invalidateSize();
+      if (map) {
+        map.invalidateSize();
       }
     }, 100);
   },
@@ -558,8 +548,8 @@ const map_task2 = {
     container.classList.remove("hidden");
 
     setTimeout(() => {
-      if (window.map) {
-        window.map.invalidateSize();
+      if (map) {
+        map.invalidateSize();
       }
     }, 100);
   },

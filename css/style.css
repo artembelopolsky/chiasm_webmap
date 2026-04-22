@@ -184,3 +184,8 @@ html, body {
 .hidden {
   display: none;
 }
+/* Keep Chiasm overlay from blocking jsPsych buttons by default. */
+#chiasm-root {
+  pointer-events: none;
+  z-index: 1 !important;
+}

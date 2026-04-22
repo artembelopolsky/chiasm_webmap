@@ -21,11 +21,7 @@
     <script src="https://unpkg.com/@jspsych/plugin-call-function@2.1.0"></script>
 
     <script src="https://unpkg.com/@jspsych/plugin-html-button-response@2.1.0"></script>
-    <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.1.0"></script>
-
-    <!-- Chiasm -->
-    <script src="https://cdn.chiasm.eu/latest/chiasm-tracker.js"></script>
-    <script src="js/chiasm-jspsych-integration.js"></script>
+    <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.1.0"></script>    
     
 
     <!--webgazer JavaScript file to use gaze-bazed interaction -->
@@ -34,7 +30,8 @@
     
   </head>
 
-  <body>
+  <body>  
+
     <!-- Page header with title and subtitle -->
     <header id="site-header">
       <h1>Mountains in Balance</h1>
@@ -76,6 +73,10 @@
         </div>
       </div>
     </div>
+
+     <!-- Chiasm integration for eye tracking -->     
+     <script src="https://cdn.chiasm.eu/latest/chiasm-tracker.js"></script>
+     <script src="./chiasm-jspsych-integration.js"></script>
 
      <!-- Leaflet JavaScript library (local source) -->
     <script src="js/leaflet/leaflet-src.js"></script>
